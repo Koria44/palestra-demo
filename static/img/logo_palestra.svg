@@ -1,6 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Isotipo PALESTRA">
-  <rect x="4" y="4" width="56" height="56" rx="12" fill="#0B2545"/>
+  <defs>
+    <linearGradient id="palestraGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="acentoGrad" x1="32" y1="38" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#palestraGrad)"/>
   <path d="M18 46V18H34C40.6274 18 46 23.3726 46 30C46 36.6274 40.6274 42 34 42H26V46H18Z" fill="#FFFFFF"/>
-  <path d="M26 25V35H33.5C36.5376 35 39 32.5376 39 29.5C39 26.4624 36.5376 25 33.5 25H26Z" fill="#0B2545"/>
-  <path d="M32 46L40 38H48L40 46H32Z" fill="#1B998B"/>
+  <path d="M26 25V35H33.5C36.5376 35 39 32.5376 39 29.5C39 26.4624 36.5376 25 33.5 25H26Z" fill="#1D4ED8"/>
+  <path d="M32 46L40 38H48L40 46H32Z" fill="url(#acentoGrad)"/>
 </svg>

@@ -12,7 +12,12 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.utils import timezone
 from apps.cuentas.models import Usuario
-from apps.cuentas.validadores import validar_rut_chileno
+from apps.cuentas.validadores import (
+    validar_correo_electronico,
+    validar_rut_chileno,
+    validar_solo_letras,
+    validar_telefono_chileno,
+)
 from apps.deportes.models import Disciplina, PerfilEntrenador, PerfilEstudiante
 from apps.reportes.servicios import (
     calcular_tendencia_evaluaciones,
@@ -74,6 +79,80 @@ class PruebasUnitariasValidadoresYServicios:
         assert calcular_tendencia_evaluaciones([4.5, 4.8, 6.0, 6.5]) == "En alza"
         assert calcular_tendencia_evaluaciones([6.5, 6.2, 4.5, 4.0]) == "En baja"
         assert calcular_tendencia_evaluaciones([5.5, 5.6, 5.5, 5.6]) == "Estable"
+
+    @pytest.mark.parametrize(
+        "telefono_valido,normalizado",
+        [
+            ("+56987654321", "+56987654321"),
+            ("987654321", "+56987654321"),
+            ("56987654321", "+56987654321"),
+            ("+56 9 8765 4321", "+56987654321"),
+            ("+56223456789", "+56223456789"),
+        ],
+    )
+    def test_validar_telefono_chileno_casos_validos(
+        self, telefono_valido: str, normalizado: str
+    ) -> None:
+        assert validar_telefono_chileno(telefono_valido) == normalizado
+
+    @pytest.mark.parametrize(
+        "telefono_invalido",
+        [
+            "",
+            "   ",
+            "+5698765432a",
+            "telefono123",
+            "12345",
+            "+12345678901",
+            "+56012345678",
+        ],
+    )
+    def test_validar_telefono_chileno_casos_invalidos(
+        self, telefono_invalido: str
+    ) -> None:
+        with pytest.raises(ValidationError):
+            validar_telefono_chileno(telefono_invalido)
+
+    @pytest.mark.parametrize(
+        "texto_invalido",
+        [
+            "Daniel123",
+            "Vicente 2",
+            "Carlos@Roman",
+            "A",
+        ],
+    )
+    def test_validar_solo_letras_rechaza_numeros_y_simbolos(
+        self, texto_invalido: str
+    ) -> None:
+        with pytest.raises(ValidationError):
+            validar_solo_letras(texto_invalido, "Los nombres")
+
+    def test_validar_solo_letras_acepta_tildes_y_enes(self) -> None:
+        assert validar_solo_letras("  Carlos   Román ", "Los nombres") == "Carlos Román"
+        assert validar_solo_letras("María José O'Higgins", "Los nombres") == "María José O'Higgins"
+
+    @pytest.mark.parametrize(
+        "correo_invalido",
+        [
+            "",
+            "sin_arroba.cl",
+            "usuario@dominio",
+            "usuario@dominio.c",
+            "espacio usuario@palestra.cl",
+        ],
+    )
+    def test_validar_correo_electronico_rechaza_invalidos(
+        self, correo_invalido: str
+    ) -> None:
+        with pytest.raises(ValidationError):
+            validar_correo_electronico(correo_invalido)
+
+    def test_validar_correo_electronico_valido(self) -> None:
+        assert (
+            validar_correo_electronico("  Daniel.Pardo@Palestra.CL ")
+            == "daniel.pardo@palestra.cl"
+        )
 
 
 @pytest.mark.django_db
