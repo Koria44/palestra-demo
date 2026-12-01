@@ -90,7 +90,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 6. Grafico SVG simple de evolucion de rendimiento para el Estudiante
+  // 6. Validacion interactiva en cliente (complemento a la validacion estricta en servidor)
+  document.querySelectorAll('[data-solo-telefono-cl="true"]').forEach((campo) => {
+    campo.addEventListener("input", () => {
+      const valor = campo.value;
+      const tieneMasInicial = valor.startsWith("+");
+      const soloDigitos = valor.replace(/\D/g, "").slice(0, 11);
+      campo.value = tieneMasInicial ? `+${soloDigitos}` : soloDigitos;
+    });
+  });
+
+  document.querySelectorAll('[data-solo-letras="true"]').forEach((campo) => {
+    campo.addEventListener("input", () => {
+      campo.value = campo.value.replace(/[0-9]/g, "");
+    });
+  });
+
+  // 7. Grafico SVG simple de evolucion de rendimiento para el Estudiante
   const contenedorGrafico = document.getElementById("grafico-evolucion-rendimiento");
   if (contenedorGrafico) {
     const datosCrudos = contenedorGrafico.getAttribute("data-puntos") || "";

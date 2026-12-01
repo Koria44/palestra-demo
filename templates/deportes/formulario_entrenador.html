@@ -42,8 +42,9 @@
     </div>
 
     <div>
-      <label for="{{ formulario.telefono.id_for_label }}" class="block text-sm font-semibold text-palestra-primario-900 mb-1">Teléfono (opcional)</label>
+      <label for="{{ formulario.telefono.id_for_label }}" class="block text-sm font-semibold text-palestra-primario-900 mb-1">Teléfono chileno (obligatorio, solo números)</label>
       {{ formulario.telefono }}
+      <p class="text-xs text-palestra-secundario mt-1 mb-0">Formato Chile: +569XXXXXXXX o 9XXXXXXXX (sin letras).</p>
       {% if formulario.telefono.errors %}<p class="text-xs text-palestra-peligro-500 mt-1 mb-0">{{ formulario.telefono.errors.0 }}</p>{% endif %}
     </div>
 
